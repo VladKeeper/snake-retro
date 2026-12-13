@@ -1,0 +1,7 @@
+dofile('scripts/snake.lua')
+reset(); food={x=6,y=5}; step('right'); assert(score==1 and #body==4)
+reset(); food={x=0,y=0}; step('left'); assert(body[1].x==6)
+reset(); food={x=0,y=0}; for i=1,20 do step('right') end; assert(status==1)
+step('r'); assert(status==0 and score==0 and #body==3)
+body={{x=2,y=2},{x=2,y=3},{x=3,y=3},{x=3,y=2},{x=3,y=1}}; dx=0;dy=-1;food={x=0,y=0};step('right');assert(status==1)
+print('Unit tests passed')
