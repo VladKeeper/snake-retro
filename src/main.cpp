@@ -1,5 +1,9 @@
 #include <SDL.h>
-#include <lua.hpp>
+extern "C" {
+#include <lua.h>
+#include <lauxlib.h>
+#include <lualib.h>
+}
 #include <iostream>
 #include <string>
 #ifdef __EMSCRIPTEN__

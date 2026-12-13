@@ -1,0 +1,33 @@
+name: Build and test
+on: [push, pull_request]
+jobs:
+  native:
+    strategy:
+      matrix:
+        include:
+          - {os: windows-latest, flags: '-A x64'}
+          - {os: windows-latest, flags: '-A Win32'}
+          - {os: ubuntu-latest, flags: ''}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build ${{ matrix.flags }}
+      - run: cmake --build build --config Release --parallel 2
+      - run: ctest --test-dir build -C Release --output-on-failure
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: '4.0.10'
+      - run: emcmake cmake -S . -B build-web
+      - run: cmake --build build-web --parallel 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: snake-web
+          path: |
+            build-web/snake.html
+            build-web/snake.js
+            build-web/snake.wasm
+            build-web/snake.data
