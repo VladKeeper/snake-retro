@@ -1,1 +1,14 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><title>Snake Retro</title><body style="background:#121820;color:white;text-align:center;font-family:monospace"><h1>Snake Retro</h1><p id="status">Loading...</p><canvas id="canvas" oncontextmenu="event.preventDefault()" tabindex="0"></canvas><p>Arrow keys — move; R — restart</p><script>var Module={canvas:document.getElementById('canvas')};window.addEventListener('keydown',e=>{if(e.key.startsWith('Arrow'))e.preventDefault()});</script>{{{ SCRIPT }}}</body></html>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Snake Retro</title>
+
+<body style="background:#121820;color:white;text-align:center;font-family:monospace">
+    <h1>Snake Retro</h1>
+    <p id="status">Loading...</p><canvas id="canvas" oncontextmenu="event.preventDefault()" tabindex="0"></canvas>
+    <p>Arrow keys — move; R — restart</p>
+    <script>var Module = { canvas: document.getElementById('canvas') }; window.addEventListener('keydown', e => { if (e.key.startsWith('Arrow')) e.preventDefault() });</script>
+    {{{ SCRIPT }}}
+</body>
+
+</html>
